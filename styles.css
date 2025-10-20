@@ -162,7 +162,7 @@ main { padding: 16px 20px 28px; }
 .pre-chip.invalid { background: #3b1f24; color: #fee2e2; border-color: #7f1d1d; }
 .pre-chip .xbtn { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; background: transparent; border: 1px solid var(--border); color: var(--text); cursor: pointer; }
 .pre-chip .xbtn:hover { background: #1e293b; }
-.name-mini input { min-width: 120px; }
+label.name-mini input[type="text"] { min-width: 110px !important; width: 140px !important; }
 .name-mini span { font-size: 11px; }
 
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
