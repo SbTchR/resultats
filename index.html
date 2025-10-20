@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Résultats d'évaluation – Visualisation rapide</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Résultats d'évaluation</h1>
+      <div class="controls-row">
+        <label>
+          <span>Titre du test</span>
+          <input id="titleInput" type="text" placeholder="Ex: 6P - Éval fractions" />
+        </label>
+        <label>
+          <span>Points max</span>
+          <input id="maxPointsInput" type="number" min="1" value="20" />
+        </label>
+        <label class="checkbox">
+          <input id="halfPointsToggle" type="checkbox" />
+          <span>Demi-points</span>
+        </label>
+        <label class="checkbox">
+          <input id="compareToggle" type="checkbox" />
+          <span>2 classes</span>
+        </label>
+        <div class="segmented" id="classSelector">
+          <button id="selectA" class="seg-btn active" type="button">A</button>
+          <button id="selectB" class="seg-btn" type="button">B</button>
+        </div>
+        <label class="name-mini" id="nameABox">
+          <span>Nom A</span>
+          <input id="classAName" type="text" placeholder="Classe A" />
+        </label>
+        <label class="name-mini" id="nameBBox">
+          <span>Nom B</span>
+          <input id="classBName" type="text" placeholder="Classe B" />
+        </label>
+        <button id="resetBtn" class="secondary">Réinitialiser</button>
+        <button id="shareBtn" class="secondary">Partager (ajout B)</button>
+        <button id="exportBtn" class="primary">Exporter</button>
+      </div>
+      <div class="controls-row">
+        <label class="quick-entry">
+          <span>Saisie rapide (tapez nombre puis espace)</span>
+          <input id="quickEntry" type="text" placeholder="Ex: 13 14, 16 9, (la virgule = ,5)" />
+        </label>
+        <button id="quickCommit" class="secondary">Valider vers classe active</button>
+        <button id="quickUndo" class="secondary">Supprimer dernier</button>
+        <button id="quickClear" class="secondary">Vider</button>
+      </div>
+      <div class="controls-row">
+        <div id="preList" class="prelist"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid">
+        <div class="panel">
+          <h2>Tableau de saisie</h2>
+          <div id="tableContainer" class="scores-table"></div>
+        </div>
+        <div class="panel">
+          <h2>Visualisation</h2>
+          <canvas id="chartCanvas" width="1200" height="600" class="chart"></canvas>
+          <div class="legend" id="legend"></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        Astuce: utilisez la saisie rapide pour coller une liste de notes séparées par
+        des espaces (accepte les virgules et les points pour les décimales).
+      </small>
+    </footer>
+
+    <!-- Realtime (optional): include Firebase libs and config before app.js -->
+    <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+  </html>
